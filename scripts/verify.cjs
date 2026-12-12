@@ -20,14 +20,33 @@ const paths = {
     assert.ok(await page.locator(selector).evaluate(image => image.naturalWidth > 0));
   };
   const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Horizontal overflow: ${page.url()}`);
-  await page.goto(base);
-  await page.locator('.room-card img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
-  await fits();
-  await page.screenshot({ path: 'test-results/inicio-desktop.png', fullPage: true });
-  for (const width of [320, 390, 768, 1440]) {
+  const archive = base + 'estudos.html';
+  for (const width of [1440,390,320,768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(base);
+    await page.locator('#loading[hidden]').waitFor({ state: 'attached' });
+    assert.equal(await page.locator('#name').textContent(), 'Sala de estar');
+    assert.equal(await page.locator('a').count(), 1);
+    assert.equal(await page.locator('#studies').textContent(), 'Estudos anteriores');
     await fits();
+    await page.screenshot({ path: 'test-results/visita-' + width + '.png' });
+    if (width === 1440 || width === 390) {
+      await page.locator('#place').click();
+      await page.locator('[data-id="12"]').click();
+      assert.equal(await page.locator('#name').textContent(), 'Oratório');
+      await page.locator('[data-mode="plan"]').click();
+      await page.locator('#plan [data-room="1"]').click();
+      assert.equal(await page.locator('#name').textContent(), 'Cozinha');
+      await page.locator('#film').click();
+      await page.waitForFunction(() => Number(document.querySelector('#seek').value) > 0);
+      assert.ok(await page.locator('#studies').isHidden());
+      await page.locator('#stop').click();
+    }
+    await page.locator('#studies').click();
+    await page.waitForURL(archive);
+    await page.locator('.room-card img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await fits();
+    if (width === 390 || width === 1440) await page.screenshot({ path: 'test-results/estudos-' + width + '.png', fullPage: true });
     for (const [label, url] of Object.entries(paths)) {
       const nav = width <= 760 ? '.casa-mobile-nav' : '.casa-nav';
       await page.locator(nav).getByRole('link', { name: label, exact: true }).click();
@@ -37,7 +56,7 @@ const paths = {
       assert.equal(await page.locator(`${nav} [aria-current="page"]`).innerText(), label);
     }
     await page.locator(width <= 760 ? '.casa-mobile-nav' : '.casa-nav').getByRole('link', { name: 'Início', exact: true }).click();
-    if (width === 390) await page.screenshot({ path: 'test-results/inicio-mobile.png', fullPage: true });
+    await page.waitForURL(base + 'index.html');
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + paths.Cozinha);
@@ -110,6 +129,6 @@ const paths = {
   await officeFrame.locator('#style').selectOption('5');
   await fits();
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ passed: true, widths: [320, 390, 768, 1440], rooms: 3, models: 3, kitchenViews: 9, livingRoomViews: 6, history: 'all images loaded', browserErrors: errors }));
+  console.log(JSON.stringify({ passed: true, widths: [320, 390, 768, 1440], tour: true, film: true, archive: true, rooms: 3, models: 3, kitchenViews: 9, livingRoomViews: 6, history: 'all images loaded', browserErrors: errors }));
   await browser.close();
 })().catch(error => { console.error(error); process.exit(1); });

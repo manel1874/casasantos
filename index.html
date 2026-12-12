@@ -1,52 +1,234 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#2b392f">
-  <meta name="description" content="O projeto da Casa Santos. Explora a cozinha, a sala e o escritório: ambientes, plantas e modelos 3D.">
-  <title>Casa Santos · As nossas divisões</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#283f35">
+<title>Casa Santos · Manel &amp; Teresinha</title>
+<style>
+:root{--ink:#243e34;--paper:#fcfaf4;--gold:#dcc298;--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--sans:'Avenir Next','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.2vw,56px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;overflow:hidden;font:14px var(--sans);color:var(--ink);background:#f1ede4;touch-action:none;user-select:none;-webkit-user-select:none}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0;padding:0;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .19s;touch-action:none}
+button:active{transform:scale(.965)}
+button:focus-visible{outline:2px solid #ca975e;outline-offset:3px}
+svg{display:block}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.full,#scene{position:fixed;inset:0;width:100%;height:100%}
+#scene{display:block;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+#shade{pointer-events:none;background:linear-gradient(to bottom,#20190c66,transparent 17%,transparent 70%,#1a1409a6);transition:opacity .18s}
+#ui{pointer-events:none;color:#fffdf7;transition:opacity .3s}
+#ui button,#ui .panel,#ui nav{pointer-events:auto}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
+header{top:max(env(safe-area-inset-top),27px);height:52px}
+footer{bottom:max(env(safe-area-inset-bottom),30px);align-items:flex-end}
+.brand{display:flex;align-items:center;gap:13px;text-shadow:0 1px 9px #29140161}
+.brand .ic{width:42px;height:47px;stroke-width:1.24}
+.brand div{font:30px/1 var(--serif);letter-spacing:-1.3px}
+small,.caps{display:block;font:600 10px/1.35 var(--sans);letter-spacing:2.1px;text-transform:uppercase}
+.brand small{margin-top:5px;font-size:9px;letter-spacing:2.12px}
+.center{position:absolute;left:50%;transform:translateX(-50%)}
+.midbar, .tools,.row{display:flex;align-items:center;gap:8px}
+.pill, .round,.panel,#map{background:rgba(255,253,247,.953);color:var(--ink);box-shadow:0 3px 20px #2c201420;border:1px solid #fff9;border-radius:99px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.midbar{padding:4px;gap:0;white-space:nowrap}
+.midbar button,.pill.action{font-size:13px;font-weight:550;padding:0 18px;height:38px;border-radius:90px}
+.midbar button[aria-pressed=true],.pill.action.dark{background:var(--ink);color:var(--paper)}
+.midbar button:not([aria-pressed=true]):hover,.panel button:hover{background:#283e3414}
+.pill.action{height:44px}
+.round{width:44px;height:44px;flex-shrink:0}
+.round:hover,.pill.action:hover,#map:hover{background:white;box-shadow:0 4px 20px #22160435}
+.pill.action.dark:hover{background:#405b48}
+#film .ic{width:16px;height:16px;fill:currentColor}
+#place{display:block;text-align:left;text-shadow:0 2px 11px #1a140973}
+#place .caps{margin:0 0 6px 3px;letter-spacing:2.25px}
+#place span{display:flex;align-items:center;gap:14px;font:clamp(33px,3.3vw,54px)/1.07 var(--serif);letter-spacing:-1.6px}
+#place span .ic{width:24px;height:24px}
+#navrooms{margin-top:17px;gap:8px}
+#navrooms button{border:1px solid #fffc;border-radius:50%;width:35px;height:35px;background:#31271621;backdrop-filter:blur(7px)}
+#navrooms button:hover{background:#fffc;color:var(--ink)}
+#navrooms .ic{width:17px}
+#navrooms label{font-size:11px;letter-spacing:1.4px;margin:0 8px;font-variant-numeric:tabular-nums}
+#hints{bottom:1px;display:flex;gap:19px;align-items:center;text-shadow:0 1px 6px #0006;white-space:nowrap}
+#hints span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500}
+kbd{font:13px var(--sans);min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff99;border-radius:6px;background:#ffffff20}
+#hints kbd:last-of-type{margin-right:4px}
+#map{border-radius:16px;display:block;padding:11px 15px;width:164px;position:relative}
+#map svg{width:100%;height:auto}
+#map:hover{transform:translateY(-3px)}
+.panel{position:absolute;border-radius:22px;display:flex;flex-direction:column;padding:17px;width:330px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 152px);box-shadow:0 18px 70px #31261738}
+.panel h2{font:26px var(--serif);margin:0}
+.panel .row{justify-content:space-between;margin:0 4px 10px}
+.panel button{border-radius:10px;padding:8px}
+#rooms{bottom:calc(100% + 15px);left:0}
+#list{overflow:auto;touch-action:pan-y;scrollbar-width:thin;padding-right:3px}
+#list button{display:flex;width:100%;justify-content:space-between;text-align:left;padding:9px 10px;font-weight:520;touch-action:pan-y}
+#list button span:last-child{font-size:11.5px;opacity:.68}
+#list button.current{background:var(--ink);color:#fff}
+#list small{color:#887457;margin:14px 0 6px 9px;font-size:9px}
+#helpbox{top:calc(100% + 15px);right:0;font-size:13px;overflow:auto;touch-action:pan-y;padding:20px;line-height:1.5}
+#helpbox p{margin:6px 4px}
+#helpbox hr{border:0;border-top:1px solid #c8c0b7;width:100%}
+#helpbox a{color:inherit}
+#helpbox b{font-weight:620}
+#plan{display:grid;place-items:center;overflow:hidden}
+#plan>svg{width:100%;height:100%;max-height:100%;touch-action:none;cursor:crosshair}
+#plan text{pointer-events:none}
+#plan .label{cursor:pointer;transition:opacity .2s}
+#plan .label:hover{opacity:.79}
+#detail{position:fixed;right:var(--pad);bottom:33px;padding:4px;display:flex;gap:4px}
+#detail button{border-radius:50%;width:34px;height:34px}
+#detail button:hover{background:#34503d18}
+body:not(.walk) #shade{opacity:0}
+body:not(.walk) #ui{color:var(--ink)}
+body:not(.walk) .brand,body:not(.walk) #place,body:not(.walk) #hints{text-shadow:none}
+body:not(.walk) #navrooms,body:not(.walk) #map,body:not(.walk) #sun,body.plan #scene,body.walk #detail{display:none}
+body:not(.walk) #place span{font-size:30px}
+body:not(.walk) #place .caps{font-size:9px}
+body:not(.walk) #hints{bottom:12px}
+body:not(.walk) #rooms{max-height:calc(100dvh - 202px)}
+body.doll{background:radial-gradient(ellipse at 50% 49%,#fffdfa,#eae5da)}
+body.doll #scene{filter:drop-shadow(0 13px 15px #472e202f)}
+body.plan{background:#fbfaf5}
+#touch{display:none}
+#touch button{color:#fff;width:43px;height:43px;background:#1e221d66;backdrop-filter:blur(6px);border:1px solid #fff9;border-radius:50%}
+#touch button.down{background:#fdf9f1;color:var(--ink)}
+#touch button:first-child{grid-column:2;grid-row:1}
+#touch button:nth-child(2){grid-column:1;grid-row:2}
+#touch button:nth-child(3){grid-column:2;grid-row:2}
+#touch button:last-child{grid-column:3;grid-row:2}
+#fade,#loading{pointer-events:none;display:grid;place-content:center;text-align:center;background:#f8f4ec;color:var(--ink);opacity:0;z-index:4}
+#loading{opacity:1;transition:opacity .5s}
+#loading div{font:43px var(--serif);margin-bottom:10px}
+#loading i{width:172px;height:1px;background:#bc9c64;margin:24px auto;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scaleX(.25);opacity:.28}}
+#filmUI{color:white;pointer-events:none;z-index:3;box-shadow:inset 0 0 140px #24170940;background:linear-gradient(transparent 62%,#21180d80);text-shadow:0 1px 12px #281c0e8a}
+#filmUI>div{position:absolute;bottom:8%;text-align:center;left:10%;right:10%}
+#filmUI h2{font:italic clamp(34px,4.2vw,68px)/1.1 var(--serif);margin:10px 0}
+#filmUI button,#back{pointer-events:auto}
+#filmUI aside{position:absolute;right:var(--pad);top:22px}
+#filmUI article{display:flex;align-items:center;justify-content:center;gap:14px;position:absolute;left:8%;right:8%;bottom:15px}
+#filmUI article button{padding:8px}
+#filmUI input{width:min(48vw,560px);accent-color:#e8c999;height:4px;pointer-events:auto}
+#fade{background:#201a12}
+#back{position:absolute;top:24px;right:var(--pad);opacity:.56}
+#back:hover{opacity:1}
+@media (max-width:1150px){
+ .brand div{font-size:25px}.brand small{font-size:8px}.brand .ic{width:33px}
+ .tools{gap:6px}.round{width:39px;height:39px}
+ .midbar button,.pill.action{font-size:12px;padding:0 13px}.pill.action{height:39px}
+ #hints{gap:12px}#hints span{font-size:11px}
+ #map{width:141px}
+}
+@media (max-width:1000px){
+ #hints{display:none}.brand .ic{display:none}
+ .midbar button{padding:0 12px}.tools #clean{display:none}
+}
+@media (pointer:coarse),(max-width:760px){
+ .walk #touch{display:grid;grid-template-columns:repeat(3,43px);gap:4px;pointer-events:auto}
+ .walk #map{position:fixed;right:var(--pad);bottom:149px;width:109px;padding:7px 8px;opacity:.92}
+ #hints{display:none}
+}
+@media (max-width:830px){
+ header{top:max(13px,env(safe-area-inset-top));height:39px}
+ footer{bottom:max(22px,env(safe-area-inset-bottom))}
+ nav.midbar{top:54px}
+ .pill.action{height:37px}.round{width:37px;height:37px}
+ .tools #expand{display:none}#place span{font-size:31px;gap:3px}
+ .midbar{padding:3px}.midbar button{height:34px;padding:0 15px;font-size:12px}
+ .brand div{font-size:23px}.brand small{font-size:7.5px;letter-spacing:1.55px;margin-top:3px}
+ .tools{gap:5px}.tools #film{padding:0 12px}
+ #navrooms{margin-top:13px}#place{max-width:calc(100vw - 183px)}
+ #place .caps{letter-spacing:1.45px;font-size:9px}
+ .panel{max-height:max(210px,calc(100dvh - 271px))}#helpbox{top:calc(100% + 63px);max-height:calc(100dvh - 145px)}
+ #detail{bottom:20px}
+ body:not(.walk) #place span{font-size:23px;letter-spacing:-1px}
+ body:not(.walk) #place .caps{font-size:8px}
+}
+@media (max-width:370px){.brand small{display:none}.tools #film span{display:none}.midbar button{padding:0 10px}}
+@media (max-height:530px) and (orientation:landscape){
+ .brand{display:none}nav.midbar{left:0;transform:none;top:0}.tools{margin-left:auto}header{top:12px}
+ #map,.walk #map{display:none}footer{bottom:12px}#place span{font-size:26px}.panel{max-height:calc(100dvh - 180px)}#helpbox{top:calc(100% + 10px)}
+ #navrooms{margin-top:8px}
+}
+
+#navrooms #angle{width:auto;border-radius:20px;gap:6px;padding:0 12px;font-size:12px}
+#navrooms #angle:hover{background:#fffc}
+#angle .ic{width:16px}
+#levels{display:flex;align-items:center;gap:12px;margin:6px 4px 11px;font-size:14px}
+#levels input{flex:1;min-width:80px;accent-color:var(--ink);touch-action:none}
+#levels output{min-width:35px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){#navrooms #angle{padding:0 9px}#angle span{display:none}#navrooms{gap:5px}#navrooms label{margin:0 4px}#name{overflow-wrap:normal;line-height:1.04}}
+@media(max-width:365px){#navrooms label{display:none}#place span{font-size:23px}}
+
+#studies{display:inline-block;pointer-events:auto;font:500 12px/1.35 var(--sans);color:inherit;text-underline-offset:3px;text-decoration-color:#fff7;opacity:.85;padding:5px 0;margin:0 0 7px 2px}
+.walk #studies{text-shadow:0 1px 5px #1c170f,0 1px 10px #1c170f9c}
+#studies:hover,#studies:focus-visible{opacity:1;text-decoration-color:currentColor}
+@media(min-width:831px) and (min-height:531px){
+ #studies{position:fixed;left:calc(var(--pad) + 55px);top:calc(max(env(safe-area-inset-top),27px) + 52px);margin:0}
+}
+@media(min-width:1001px) and (max-width:1150px){#studies{left:calc(var(--pad) + 46px)}}
+@media(max-width:1000px){#studies{left:var(--pad)}}
+@media(max-width:830px),(max-height:530px){#studies{font-size:11px}}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body class="home-page">
-  <a class="casa-skip" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="casa-header">
-    <a class="casa-brand" href="index.html" aria-label="Casa Santos — início"><span class="casa-monogram">cs.</span><span>Casa Santos</span></a>
-    <nav class="casa-nav" aria-label="Divisões da casa">
-      <a href="index.html" aria-current="page">Início</a>
-      <a href="cozinha/output/atelier-varanda-3d/index.html">Cozinha</a>
-      <a href="sala/output/opcao-05-cozy-sofa-l-v4/index.html">Sala</a>
-      <a href="escritorio/output/proposta-v1/index.html">Escritório</a>
-    </nav>
-    <span class="casa-header-note">O projeto da nossa casa</span>
-  </header>
-  <main class="home-main" id="conteudo">
-    <div class="home-heading">
-      <div><p class="home-kicker">Casa Santos · Projeto de interiores</p><h1>A nossa casa,<br>divisão a divisão.</h1></div>
-      <p>Ambientes, plantas e modelos 3D.<br>Escolhe por onde queres começar.</p>
-    </div>
-    <div class="room-grid">
-      <a class="room-card" href="cozinha/output/atelier-varanda-3d/index.html">
-        <div class="room-cover"><img src="assets/cozinha-960.webp" srcset="assets/cozinha-480.webp 480w, assets/cozinha-960.webp 960w" sizes="(max-width:760px) 38vw, 32vw" width="960" height="1075" alt="Cozinha com ilha, madeira natural e armários verdes" fetchpriority="high"><span class="room-number">01</span><span class="room-enter" aria-hidden="true">↗</span></div>
-        <div class="room-text"><div class="room-title-row"><h2>Cozinha</h2><span class="room-type">5 ambientes</span></div><p>Ilha, arrumação e cinco formas de combinar os materiais.</p></div>
-      </a>
-      <a class="room-card" href="sala/output/opcao-05-cozy-sofa-l-v4/index.html">
-        <div class="room-cover"><img src="assets/sala-960.webp" srcset="assets/sala-480.webp 480w, assets/sala-960.webp 960w" sizes="(max-width:760px) 38vw, 32vw" width="960" height="1075" alt="Vista geral da sala com sofá claro, biblioteca e dois quadros laterais junto à janela"><span class="room-number">02</span><span class="room-enter" aria-hidden="true">↗</span></div>
-        <div class="room-text"><div class="room-title-row"><h2>Sala</h2><span class="room-type">3 cenários</span></div><p>Livros, conforto e uma parede que se transforma em cinema.</p></div>
-      </a>
-      <a class="room-card" href="escritorio/output/proposta-v1/index.html">
-        <div class="room-cover"><img src="assets/escritorio-960.webp" srcset="assets/escritorio-480.webp 480w, assets/escritorio-960.webp 960w" sizes="(max-width:760px) 38vw, 32vw" width="960" height="1075" alt="Escritório com bancada partilhada, secretária e chão de madeira"><span class="room-number">03</span><span class="room-enter" aria-hidden="true">↗</span></div>
-        <div class="room-text"><div class="room-title-row"><h2>Escritório</h2><span class="room-type">5 ambientes</span></div><p>Um lugar para cada ideia, com espaço para trabalhar em conjunto.</p></div>
-      </a>
-    </div>
-  </main>
-  <footer class="home-footer"><p>Três divisões. Um projeto em comum.</p><p>Imagens de estudo · Medidas a confirmar no local</p></footer>
-  <nav class="casa-mobile-nav" aria-label="Navegação principal">
-    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></svg><span>Início</span></a>
-    <a href="cozinha/output/atelier-varanda-3d/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3v7m3-7v7M3 6h7m-4 4v11M18 3v18m0-18c-5 4-5 10 0 10"/></svg><span>Cozinha</span></a>
-    <a href="sala/output/opcao-05-cozy-sofa-l-v4/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 11h4v5h10v-5h4v9H3Zm2 9v2m14-2v2"/></svg><span>Sala</span></a>
-    <a href="escritorio/output/proposta-v1/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18M5 12v9m14-9v9M8 3h8v6H8Zm4 6v3"/></svg><span>Escritório</span></a>
-  </nav>
-</body>
-</html>
+<body class="walk">
+<canvas id="scene" aria-label="Visita tridimensional à Casa Santos"></canvas>
+<div id="plan" class="full" hidden></div>
+<div class="full" id="shade"></div>
+<div id="ui" class="full">
+<header>
+ <div class="brand"><svg class="ic" viewBox="0 0 48 52" aria-hidden="true"><path d="M2 25 24 6l22 19M7 21v23h34V21M33 14V8h5v11M20 44V32a4 4 0 0 1 8 0v12M12 28h4v8h-4zM32 28h4v8h-4zM21 17h6v6h-6zM3 47h42"/></svg><div>Casa Santos<small>Manel &amp; Teresinha</small></div></div>
+ <nav class="midbar pill center" aria-label="Vistas">
+ <button data-mode="walk" data-ic="walk" aria-pressed="true">Visita</button><button data-mode="doll" data-ic="cube">Maquete</button><button data-mode="plan" data-ic="plan">Planta</button></nav>
+ <div class="tools">
+ <button id="film" class="pill action dark" title="Ver filme com música" data-ic="play"><span>Ver filme</span></button>
+ <button id="sun" class="round" data-ic="sun" title="Mudar para o entardecer"></button>
+ <button class="round" id="clean" data-ic="hide" title="Ocultar comandos (H)"></button>
+ <button class="round" id="expand" data-ic="expand" title="Ecrã inteiro (F)"></button>
+ <button class="round" id="help" data-ic="help" title="Como explorar"></button>
+ </div>
+ <div class="panel" id="helpbox" hidden>
+ <div class="row"><h2>Como explorar</h2><button data-close data-ic="close" title="Fechar"></button></div>
+ <label id="levels">Brilho <input type="range" id="brightness" min="72" max="112" value="100" step="1"><output id="pct">100%</output></label>
+ <p><b>↑ ↓</b> Andar para a frente e para trás<br><b>← →</b> Virar à esquerda e à direita<br><b>W A S D</b> Andar e dar passos laterais<br><b>Shift</b> Andar mais depressa</p>
+ <p>Arraste a imagem para olhar em volta. No telemóvel, mantenha as setas premidas.</p>
+ <p>Clique no nome da divisão para escolher outra. Use o botão da câmara ou V para ver outros ângulos quando disponíveis. Na planta e na maquete, clique no local onde quer entrar. Arraste a maquete para rodar e use a roda do rato para aproximar.</p>
+ <p><b>H</b> Ocultar comandos · <b>F</b> Ecrã inteiro<br><b>M</b> Planta · <b>Esc</b> Voltar à visita</p>
+ <hr><p><b>Lisboa · Proposta 1</b><br>206,70 m² de área útil e 55,60 m² de varandas. Arquiteto António Sanches de Baêna · Salinas Calado.</p>
+ <p>Simulação decorativa a partir da folha 2. Alturas, mobiliário, luz solar e vistas exteriores são ilustrativos.</p>
+ </div>
+</header>
+<footer>
+ <div>
+ <a id="studies" href="estudos.html">Estudos anteriores</a>
+ <button id="place" title="Escolher divisão" aria-expanded="false"><small id="meta" class="caps"></small><span><b id="name" style="font-weight:400"></b><i data-ic="down"></i></span></button>
+ <div id="navrooms" class="row"><button id="prev" data-ic="left" title="Divisão anterior"></button><label id="count"></label><button id="next" data-ic="right" title="Divisão seguinte"></button><button id="angle" data-ic="camera" title="Mudar de ângulo (V)"><span>Outro ângulo</span></button></div>
+ </div>
+ <div class="center" id="hints"></div>
+ <button id="map" title="Abrir a planta (M)"></button>
+ <div id="touch">
+ <button data-key="ArrowUp" data-ic="up" title="Avançar"></button><button data-key="ArrowLeft" data-ic="left" title="Virar à esquerda"></button><button data-key="ArrowDown" data-ic="down" title="Recuar"></button><button data-key="ArrowRight" data-ic="right" title="Virar à direita"></button>
+ </div>
+ <div class="panel" id="rooms" hidden><div class="row"><h2>Divisões</h2><button data-close data-ic="close" title="Fechar"></button></div><div id="list"></div></div>
+</footer>
+<div id="detail" class="pill"><button id="less" data-ic="minus" title="Afastar"></button><button id="reset" data-ic="reset" title="Centrar a casa"></button><button id="more" data-ic="plus" title="Aproximar"></button></div>
+</div>
+<button class="round" id="back" data-ic="show" title="Mostrar comandos" hidden></button>
+<div class="full" id="filmUI" hidden>
+ <aside><button id="stop" data-ic="close" class="round" title="Terminar filme"></button></aside>
+ <div id="caption"><small id="cap1"></small><h2 id="cap2"></h2></div>
+ <article><button id="pause" data-ic="pause" title="Pausa"></button><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Posição do filme"><button id="sound" data-ic="sound" title="Desligar música"></button></article>
+</div>
+<div class="full" id="fade"></div>
+<div class="full" id="loading"><div>Casa Santos</div><small id="state">A abrir a casa</small><i></i></div>
+<script>
+window.addEventListener('error',function(){
+ const e=document.getElementById('state')
+ if(e&&!document.getElementById('loading').hidden)e.textContent='Abra o ficheiro num navegador com WebGL 2 e aceleração gráfica.'
+})
+</script>
+<script defer src="assets/casa-3d.js?v=7a8ed076a746"></script>
+</body></html>
